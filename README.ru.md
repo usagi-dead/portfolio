@@ -2,15 +2,18 @@
 
 # Александр Лучинович — Портфолио
 
-[English](./README.md) | **Русский**
+[English](./README.md) · **Русский**
 
-[![Live Demo](https://img.shields.io/badge/Live%20Demo-usagi--dead.github.io-00BC7D?style=flat-square&logo=github&logoColor=white)](https://usagi-dead.github.io/portfolio/)
-[![React](https://img.shields.io/badge/React-19-61DAFB?style=flat-square&logo=react&logoColor=black)](https://react.dev/)
-[![TypeScript](https://img.shields.io/badge/TypeScript-5+-3178C6?style=flat-square&logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
-[![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-v4-38B2AC?style=flat-square&logo=tailwind-css&logoColor=white)](https://tailwindcss.com/)
-[![Vite](https://img.shields.io/badge/Vite-8-646CFF?style=flat-square&logo=vite&logoColor=white)](https://vitejs.dev/)
+<br />
 
-**[Открыть Live Demo →](https://usagi-dead.github.io/portfolio/)**
+[![Открыть Live Demo](https://img.shields.io/badge/LIVE_DEMO-usagi--dead.github.io/portfolio-00BC7D?style=for-the-badge&logo=googlechrome&logoColor=white)](https://usagi-dead.github.io/portfolio/)
+
+<br />
+
+[![React](https://img.shields.io/badge/React_19-18181B?style=for-the-badge&logo=react&logoColor=61DAFB)](https://react.dev/)
+[![TypeScript](https://img.shields.io/badge/TypeScript-18181B?style=for-the-badge&logo=typescript&logoColor=3178C6)](https://www.typescriptlang.org/)
+[![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS_v4-18181B?style=for-the-badge&logo=tailwindcss&logoColor=38BDF8)](https://tailwindcss.com/)
+[![Vite](https://img.shields.io/badge/Vite_8-18181B?style=for-the-badge&logo=vite&logoColor=A855F7)](https://vitejs.dev/)
 
 </div>
 
@@ -20,14 +23,13 @@
 
 ## Контакты
 
-| Площадка | Ссылка |
-|---|---|
-| **Live Demo** | [usagi-dead.github.io/portfolio](https://usagi-dead.github.io/portfolio/) |
-| **Telegram** | [@usagi_dead](https://t.me/usagi_dead) |
-| **LinkedIn** | [linkedin.com/in/usagi-dead](https://www.linkedin.com/in/usagi-dead/) |
-| **GitHub** | [github.com/usagi-dead](https://github.com/usagi-dead) |
-| **Behance** | [behance.net/usagi-dead](https://www.behance.net/usagi-dead) |
-| **Email** | [luchinovich2006@gmail.com](mailto:luchinovich2006@gmail.com) |
+<p>
+  <a href="https://t.me/usagi_dead"><img src="https://img.shields.io/badge/Telegram-@usagi__dead-26A5E4?style=for-the-badge&logo=telegram&logoColor=white" alt="Telegram" /></a>
+  <a href="https://www.linkedin.com/in/usagi-dead/"><img src="https://img.shields.io/badge/LinkedIn-usagi--dead-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white" alt="LinkedIn" /></a>
+  <a href="https://github.com/usagi-dead"><img src="https://img.shields.io/badge/GitHub-usagi--dead-24292F?style=for-the-badge&logo=github&logoColor=white" alt="GitHub" /></a>
+  <a href="https://www.behance.net/usagi-dead"><img src="https://img.shields.io/badge/Behance-usagi--dead-1769FF?style=for-the-badge&logo=behance&logoColor=white" alt="Behance" /></a>
+  <a href="mailto:luchinovich2006@gmail.com"><img src="https://img.shields.io/badge/Email-luchinovich2006@gmail.com-EA4335?style=for-the-badge&logo=gmail&logoColor=white" alt="Email" /></a>
+</p>
 
 ---
 
