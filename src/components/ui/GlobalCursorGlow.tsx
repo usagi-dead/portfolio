@@ -15,7 +15,39 @@ export function GlobalCursorGlow() {
     let currentX = 0;
     let currentY = 0;
     let isVisible = false;
-    let animationFrameId: number;
+    let animationFrameId: number | null = null;
+
+    const updateTransform = () => {
+      if (glowRef.current) {
+        glowRef.current.style.transform = `translate3d(${currentX - 260}px, ${currentY - 260}px, 0)`;
+      }
+    };
+
+    const animate = () => {
+      animationFrameId = null;
+      if (!isVisible) return;
+
+      const dx = targetX - currentX;
+      const dy = targetY - currentY;
+
+      if (Math.abs(dx) < 0.1 && Math.abs(dy) < 0.1) {
+        currentX = targetX;
+        currentY = targetY;
+        updateTransform();
+        return;
+      }
+
+      currentX += dx * 0.12;
+      currentY += dy * 0.12;
+      updateTransform();
+      animationFrameId = requestAnimationFrame(animate);
+    };
+
+    const scheduleAnimate = () => {
+      if (animationFrameId === null) {
+        animationFrameId = requestAnimationFrame(animate);
+      }
+    };
 
     const handleMouseMove = (e: MouseEvent) => {
       targetX = e.clientX;
@@ -26,14 +58,22 @@ export function GlobalCursorGlow() {
         // Snap immediately to mouse coordinates on first movement (no glide from center)
         currentX = targetX;
         currentY = targetY;
+        updateTransform();
         if (glowRef.current) {
           glowRef.current.style.opacity = '1';
         }
+        return;
       }
+
+      scheduleAnimate();
     };
 
     const handleMouseLeave = () => {
       isVisible = false;
+      if (animationFrameId !== null) {
+        cancelAnimationFrame(animationFrameId);
+        animationFrameId = null;
+      }
       if (glowRef.current) {
         glowRef.current.style.opacity = '0';
       }
@@ -45,33 +85,23 @@ export function GlobalCursorGlow() {
       currentX = targetX;
       currentY = targetY;
       isVisible = true;
+      updateTransform();
       if (glowRef.current) {
         glowRef.current.style.opacity = '1';
       }
     };
 
-    const animate = () => {
-      if (isVisible) {
-        currentX += (targetX - currentX) * 0.12;
-        currentY += (targetY - currentY) * 0.12;
-
-        if (glowRef.current) {
-          glowRef.current.style.transform = `translate3d(${currentX - 260}px, ${currentY - 260}px, 0)`;
-        }
-      }
-      animationFrameId = requestAnimationFrame(animate);
-    };
-
     window.addEventListener('mousemove', handleMouseMove, { passive: true });
     document.addEventListener('mouseleave', handleMouseLeave);
     document.addEventListener('mouseenter', handleMouseEnter);
-    animationFrameId = requestAnimationFrame(animate);
 
     return () => {
       window.removeEventListener('mousemove', handleMouseMove);
       document.removeEventListener('mouseleave', handleMouseLeave);
       document.removeEventListener('mouseenter', handleMouseEnter);
-      cancelAnimationFrame(animationFrameId);
+      if (animationFrameId !== null) {
+        cancelAnimationFrame(animationFrameId);
+      }
     };
   }, []);
 

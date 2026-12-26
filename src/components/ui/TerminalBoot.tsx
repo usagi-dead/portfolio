@@ -11,15 +11,27 @@ export function TerminalBoot({ onComplete, onStartExit }: TerminalBootProps) {
   const [progress, setProgress] = useState(0);
   const [isExiting, setIsExiting] = useState(false);
   const timersRef = useRef<ReturnType<typeof setTimeout>[]>([]);
+  const intervalsRef = useRef<ReturnType<typeof setInterval>[]>([]);
+  const hasSkippedRef = useRef(false);
+
+  const clearAllTimers = useCallback(() => {
+    timersRef.current.forEach(clearTimeout);
+    timersRef.current = [];
+    intervalsRef.current.forEach(clearInterval);
+    intervalsRef.current = [];
+  }, []);
 
   const handleSkip = useCallback(() => {
-    timersRef.current.forEach(clearTimeout);
+    if (hasSkippedRef.current) return;
+    hasSkippedRef.current = true;
+    clearAllTimers();
     onStartExit?.();
     setIsExiting(true);
-    setTimeout(() => {
+    const t = setTimeout(() => {
       onComplete();
     }, 180);
-  }, [onComplete, onStartExit]);
+    timersRef.current.push(t);
+  }, [clearAllTimers, onComplete, onStartExit]);
 
   // Keyboard shortcut listener (ESC or Space)
   useEffect(() => {
@@ -48,7 +60,7 @@ export function TerminalBoot({ onComplete, onStartExit }: TerminalBootProps) {
         return Math.min(100, prev + 2.5);
       });
     }, 38);
-    timersRef.current.push(progressInterval as unknown as ReturnType<typeof setTimeout>);
+    intervalsRef.current.push(progressInterval);
 
     // Step 1: Type command (0 - 480ms)
     const typeInterval = setInterval(() => {
@@ -97,12 +109,12 @@ export function TerminalBoot({ onComplete, onStartExit }: TerminalBootProps) {
         timersRef.current.push(t1);
       }
     }, 16);
-    timersRef.current.push(typeInterval as unknown as ReturnType<typeof setTimeout>);
+    intervalsRef.current.push(typeInterval);
 
     return () => {
-      timersRef.current.forEach(clearTimeout);
+      clearAllTimers();
     };
-  }, [onComplete, onStartExit]);
+  }, [clearAllTimers, onComplete, onStartExit]);
 
   return (
     <div

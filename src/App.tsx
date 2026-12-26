@@ -14,9 +14,13 @@ import type { Lang, ProjectItem } from './types/portfolio';
 export default function App() {
   const [lang, setLang] = useState<Lang>(() => {
     if (typeof window !== 'undefined') {
-      const savedLang = localStorage.getItem('portfolio_lang');
-      if (savedLang === 'ru' || savedLang === 'en') {
-        return savedLang;
+      try {
+        const savedLang = localStorage.getItem('portfolio_lang');
+        if (savedLang === 'ru' || savedLang === 'en') {
+          return savedLang;
+        }
+      } catch {
+        // Safe fallback if localStorage is restricted
       }
     }
     return 'en';
@@ -32,7 +36,11 @@ export default function App() {
   // --- Linux / CachyOS Terminal Boot Preloader State ---
   const [isBooting, setIsBooting] = useState(() => {
     if (typeof window !== 'undefined') {
-      return sessionStorage.getItem('portfolio_booted') !== 'true';
+      try {
+        return sessionStorage.getItem('portfolio_booted') !== 'true';
+      } catch {
+        return false;
+      }
     }
     return false;
   });
@@ -40,7 +48,11 @@ export default function App() {
   // Controls entrance visibility
   const [isContentVisible, setIsContentVisible] = useState(() => {
     if (typeof window !== 'undefined') {
-      return sessionStorage.getItem('portfolio_booted') === 'true';
+      try {
+        return sessionStorage.getItem('portfolio_booted') === 'true';
+      } catch {
+        return true;
+      }
     }
     return true;
   });
@@ -50,13 +62,21 @@ export default function App() {
   };
 
   const handleBootComplete = () => {
-    sessionStorage.setItem('portfolio_booted', 'true');
+    try {
+      sessionStorage.setItem('portfolio_booted', 'true');
+    } catch {
+      // Safe fallback if sessionStorage is restricted
+    }
     setIsBooting(false);
     setIsContentVisible(true);
   };
 
   const handleRebootTerminal = () => {
-    sessionStorage.removeItem('portfolio_booted');
+    try {
+      sessionStorage.removeItem('portfolio_booted');
+    } catch {
+      // Safe fallback if sessionStorage is restricted
+    }
     setIsContentVisible(false);
     setIsBooting(true);
   };
